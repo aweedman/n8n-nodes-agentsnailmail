@@ -13,7 +13,7 @@ export class AgentSnailMailApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/agentsnailmail.svg', dark: 'file:../icons/agentsnailmail.svg' };
 
-	documentationUrl = 'https://agentsnailmail.com/docs';
+	documentationUrl = 'https://agentsnailmail.com/docs/api';
 
 	properties: INodeProperties[] = [
 		{
@@ -23,8 +23,8 @@ export class AgentSnailMailApi implements ICredentialType {
 			typeOptions: { password: true },
 			default: '',
 			required: true,
-			placeholder: 'asm_live_...',
-			description: 'Your claimed AgentSnailMail API key (starts with asm_live_)',
+			placeholder: 'e.g. asm_live_...',
+			description: 'Your claimed AgentSnailMail API key from claim_signup (starts with asm_live_)',
 		},
 	];
 

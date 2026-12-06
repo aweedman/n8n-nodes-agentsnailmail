@@ -1,6 +1,6 @@
 {
 	"name": "@agentsnailmail/n8n-nodes-agentsnailmail",
-	"version": "0.1.2",
+	"version": "0.1.3",
 	"description": "n8n community node for AgentSnailMail — a real San Francisco mailing address and mailbox API for AI agents",
 	"license": "MIT",
 	"homepage": "https://agentsnailmail.com/docs/api",

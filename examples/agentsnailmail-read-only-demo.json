@@ -1,0 +1,107 @@
+{
+  "name": "AgentSnailMail read-only demo",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "REPLACE_WITH_LOCAL_N8N_INSTANCE"
+  },
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "11111111-1111-4111-8111-111111111111",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "resource": "mailbox",
+        "operation": "get"
+      },
+      "id": "22222222-2222-4222-8222-222222222222",
+      "name": "Get Mailbox",
+      "type": "@agentsnailmail/n8n-nodes-agentsnailmail.agentSnailMail",
+      "typeVersion": 1,
+      "position": [480, 300],
+      "credentials": {
+        "agentSnailMailApi": {
+          "id": "REPLACE_AFTER_CREATING_CREDENTIAL",
+          "name": "AgentSnailMail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "mail",
+        "operation": "getAll"
+      },
+      "id": "33333333-3333-4333-8333-333333333333",
+      "name": "Get Many Mail Items",
+      "type": "@agentsnailmail/n8n-nodes-agentsnailmail.agentSnailMail",
+      "typeVersion": 1,
+      "position": [720, 300],
+      "credentials": {
+        "agentSnailMailApi": {
+          "id": "REPLACE_AFTER_CREATING_CREDENTIAL",
+          "name": "AgentSnailMail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "request",
+        "operation": "getAll"
+      },
+      "id": "44444444-4444-4444-8444-444444444444",
+      "name": "Get Many Requests",
+      "type": "@agentsnailmail/n8n-nodes-agentsnailmail.agentSnailMail",
+      "typeVersion": 1,
+      "position": [960, 200],
+      "credentials": {
+        "agentSnailMailApi": {
+          "id": "REPLACE_AFTER_CREATING_CREDENTIAL",
+          "name": "AgentSnailMail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "getAll"
+      },
+      "id": "55555555-5555-4555-8555-555555555555",
+      "name": "Get Many Events",
+      "type": "@agentsnailmail/n8n-nodes-agentsnailmail.agentSnailMail",
+      "typeVersion": 1,
+      "position": [960, 400],
+      "credentials": {
+        "agentSnailMailApi": {
+          "id": "REPLACE_AFTER_CREATING_CREDENTIAL",
+          "name": "AgentSnailMail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [[{ "node": "Get Mailbox", "type": "main", "index": 0 }]]
+    },
+    "Get Mailbox": {
+      "main": [[{ "node": "Get Many Mail Items", "type": "main", "index": 0 }]]
+    },
+    "Get Many Mail Items": {
+      "main": [
+        [
+          { "node": "Get Many Requests", "type": "main", "index": 0 },
+          { "node": "Get Many Events", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": []
+}
