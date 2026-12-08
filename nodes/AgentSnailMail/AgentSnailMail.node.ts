@@ -333,41 +333,6 @@ export class AgentSnailMail implements INodeType {
 				description: 'Postal or ZIP code',
 				routing: { send: { type: 'body', property: 'address.postal_code' } },
 			},
-			{
-				displayName: 'Delivery',
-				name: 'delivery',
-				type: 'options',
-				default: 'standard',
-				displayOptions: {
-					show: { resource: ['mail'], operation: ['requestForward', 'requestBulkForward'] },
-				},
-				description:
-					'Delivery speed. Standard ships via USPS Priority Mail; next, 2, and 3 day ship FedEx. You do not pick a carrier.',
-				options: [
-					{
-						name: 'Standard',
-						value: 'standard',
-						description: 'Ships via USPS Priority Mail',
-					},
-					{
-						name: 'Next Day',
-						value: 'next_day',
-						description: 'Ships FedEx',
-					},
-					{
-						name: '2 Day',
-						value: '2_day',
-						description: 'Ships FedEx',
-					},
-					{
-						name: '3 Day',
-						value: '3_day',
-						description: 'Ships FedEx',
-					},
-				],
-				routing: { send: { type: 'body', property: 'delivery' } },
-			},
-
 			// Check deposit
 			{
 				displayName: 'Bank Name',
@@ -396,15 +361,24 @@ export class AgentSnailMail implements INodeType {
 				routing: { send: { type: 'body', property: 'account_number' } },
 			},
 			{
-				displayName: 'Dry Run',
-				name: 'dryRun',
-				type: 'boolean',
-				default: false,
+				displayName: 'Options',
+				name: 'options',
+				type: 'collection',
+				placeholder: 'Add Field',
+				default: {},
 				displayOptions: {
 					show: { resource: ['mail'], operation: ['requestCheckDeposit'] },
 				},
-				description: 'Whether to validate and return the planned route and fee without creating a request or emailing staff',
-				routing: { send: { type: 'query', property: 'dry_run', value: '={{$parameter["dryRun"] ? 1 : 0}}' } },
+				options: [
+					{
+						displayName: 'Dry Run',
+						name: 'dryRun',
+						type: 'boolean',
+						default: false,
+						description: 'Whether to validate and return the planned route and fee without creating a request or emailing staff',
+						routing: { send: { type: 'query', property: 'dry_run', value: '={{$value ? 1 : 0}}' } },
+					},
+				],
 			},
 			{
 				displayName: 'Deposit Mailing Address',
@@ -514,6 +488,37 @@ export class AgentSnailMail implements INodeType {
 						default: 'US',
 						description: 'Country code or name. Defaults to US if omitted.',
 						routing: { send: { type: 'body', property: 'address.country' } },
+					},
+					{
+						displayName: 'Delivery',
+						name: 'delivery',
+						type: 'options',
+						default: 'standard',
+						description:
+							'Delivery speed. Standard ships via USPS Priority Mail; next, 2, and 3 day ship FedEx. You do not pick a carrier.',
+						options: [
+							{
+								name: 'Standard',
+								value: 'standard',
+								description: 'Ships via USPS Priority Mail',
+							},
+							{
+								name: 'Next Day',
+								value: 'next_day',
+								description: 'Ships FedEx',
+							},
+							{
+								name: '2 Day',
+								value: '2_day',
+								description: 'Ships FedEx',
+							},
+							{
+								name: '3 Day',
+								value: '3_day',
+								description: 'Ships FedEx',
+							},
+						],
+						routing: { send: { type: 'body', property: 'delivery' } },
 					},
 					{
 						displayName: 'Line 2',
@@ -642,16 +647,25 @@ export class AgentSnailMail implements INodeType {
 				default: 'getAll',
 			},
 			{
-				displayName: 'Since',
-				name: 'since',
-				type: 'string',
-				default: '',
-				placeholder: 'e.g. 2026-12-01T00:00:00Z or evt_...',
+				displayName: 'Filters',
+				name: 'filters',
+				type: 'collection',
+				placeholder: 'Add Field',
+				default: {},
 				displayOptions: {
 					show: { resource: ['event'], operation: ['getAll'] },
 				},
-				description: 'Optional ISO timestamp or event ID; only events after this are returned',
-				routing: { send: { type: 'query', property: 'since' } },
+				options: [
+					{
+						displayName: 'Since',
+						name: 'since',
+						type: 'string',
+						default: '',
+						placeholder: 'e.g. 2026-12-01T00:00:00Z or evt_...',
+						description: 'Optional ISO timestamp or event ID; only events after this are returned',
+						routing: { send: { type: 'query', property: 'since' } },
+					},
+				],
 			},
 		],
 	};

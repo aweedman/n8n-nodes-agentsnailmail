@@ -38,11 +38,11 @@ Package name:
 - **Get Envelope Photo**: Return the envelope photo as binary data in the `data` property when it is ready.
 - **Request Scan**: Request a standard scan, $5 (informational). Same business day if requested by about 3 PM PT.
 - **Request Envelope Photo**: Request an envelope photo, $3. Must be requested before the item is scanned.
-- **Request Forward**: Forward one item, $5 plus postage. Optional phone is needed when a new forwarding address has to be created. Optional delivery: standard (default), next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next, 2, and 3 day ship FedEx. You do not pick a carrier.
+- **Request Forward**: Forward one item, $5 plus postage. Optional phone is needed when a new forwarding address has to be created. Optional **Delivery** (under **Additional Fields**): standard (default), next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next, 2, and 3 day ship FedEx. You do not pick a carrier.
 - **Request Bulk Forward**: Forward several items to one address, $5 plus postage, with the same delivery options.
 - **Request Shred**: Request a free shred.
 - **Request Trash**: Trash one item. This is destructive and requires confirm.
-- **Request Check Deposit**: Deposit a check. Walk-in near 100 Pine is $10; mail-in is $5 plus postage. The mail item stays in the mailbox; this is not destructive. Required: bank name and account number. Optional `dry_run` previews the route and fee without creating a request.
+- **Request Check Deposit**: Deposit a check. Walk-in near 100 Pine is $10; mail-in is $5 plus postage. The mail item stays in the mailbox; this is not destructive. Required: bank name and account number. Optional **Dry Run** (under **Options**) previews the route and fee without creating a request.
 
 ### Request
 
@@ -52,7 +52,7 @@ Package name:
 
 ### Event
 
-- **Get Many**: Poll for request completion, decline, or cancellation (optional `since` timestamp or event id).
+- **Get Many**: Poll for request completion, decline, or cancellation (optional **Since** filter, under **Filters**: a timestamp or event id).
 
 Fees are invoiced to the account holder by Intelligent Office San Francisco. The API does not collect payment.
 
@@ -96,5 +96,6 @@ Questions for Intelligent Office San Francisco: 415-745-3300, Mon–Fri 8:30 AM�
 
 ## Version history
 
+- **0.1.4** — Moved the optional Dry Run (Request Check Deposit) into an **Options** collection, the optional Since (Event Get Many) into a **Filters** collection, and the optional Delivery (Request Forward / Request Bulk Forward) into the existing **Additional Fields** collection, per n8n review.
 - **0.1.3** — Added Request Forward, Request Bulk Forward, Request Trash, check deposit fields, `since` for events, and binary output for scans and envelope photos.
 - **0.1.2** — First npm release with GitHub Actions provenance.
