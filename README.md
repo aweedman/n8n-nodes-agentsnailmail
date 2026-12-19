@@ -83,7 +83,7 @@ Import [`examples/agentsnailmail-read-only-demo.json`](https://github.com/aweedm
 
 Avoid running Request Scan, Request Envelope Photo, Request Forward, or Request Check Deposit in a demo unless you intend to incur the fee. Request Trash is destructive. Request Shred is free but still changes mailbox state; cancel it promptly if it was only a test and is still pending.
 
-For a hand check deposit, the request stays pending until staff reply that the deposit is complete (or declined). The workflow can poll **Get Many Events** or **Get** a request, or you can register a webhook on the API (webhook setup is not part of this node).
+For a hand check deposit, the request stays pending until staff reply that the deposit is complete (or declined). The workflow can poll **Get Many Events** or **Get** a request, or you can register an HMAC-signed webhook on the API that pushes events such as `mail.received` and `mail.scanned` (webhook setup is not part of this node; see https://agentsnailmail.com/docs/api#signed-webhooks).
 
 ## Resources
 
